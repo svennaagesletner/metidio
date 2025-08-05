@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Pagination from "@/components/dashboard/pagination";
 import DashboardTable from "@/components/dashboard/dashboard-table";
-import { getMunicipalities } from "@/lib/actions/municipalittyActions";
+import { getMunicipalities } from "@/lib/actions/municipalityActions";
 
 const Page = async () => {
     const municipalities = await getMunicipalities()

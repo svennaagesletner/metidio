@@ -174,12 +174,12 @@ export async function registerSchool(PrevState: FormState,
       }
     })
   
-    const currentMunicipality = municipalities.filter((e) => e.name === municipality)
+    const currentMunicipality = municipalities.filter((e: any) => e.name === municipality)
   
     const registerSchoolSchema = z.object({
       name: z.string().min(5, 'Skolenavn må ha minst 5 tegn').max(40, 'Skolenavn må være mindre enn 40 tegn'),
       municipality: z.string().superRefine((value, ctx) => {
-        const matchingMunicipality = municipalities.some((e) => e.name === value)
+        const matchingMunicipality = municipalities.some((e: any) => e.name === value)
         if (!matchingMunicipality) {
           ctx.addIssue({
             code: z.ZodIssueCode.too_big,
