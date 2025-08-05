@@ -136,7 +136,7 @@ export async function registerUser(
       password: z.string().min(8, 'Passord må være minst 8 tegn').max(99),
       confirmPassword: z.string().min(8, 'Passord må være minst 8 tegn').max(99),
       municipality: z.string().superRefine((value, ctx) => {
-        const matchingMunicipality = municipalities.some((e) => e.name === value)
+        const matchingMunicipality = municipalities.some((e: any) => e.name === value)
         if (!matchingMunicipality) {
           ctx.addIssue({
             code: z.ZodIssueCode.too_big,
@@ -149,8 +149,8 @@ export async function registerUser(
     
       }),
       school: z.string().superRefine((value, ctx) => {
-        const matchedSchool = schools.find((e) => e.name === value)
-        const matchedMunicipality = municipalities.find((e) => e.name === municipality)
+        const matchedSchool = schools.find((e: any) => e.name === value)
+        const matchedMunicipality = municipalities.find((e: any) => e.name === municipality)
         
         if (!matchedSchool) {
           ctx.addIssue({
@@ -196,7 +196,7 @@ export async function registerUser(
       name: z.string().min(5, 'Navn må være minst 5 tegn').max(30, 'Navn må være mindre enn 30 tegn'),
       email: z.string().email('Ugylid e-post'),
       municipality: z.string().superRefine((value, ctx) => {
-        const matchingMunicipality = municipalities.some((e) => e.name === value)
+        const matchingMunicipality = municipalities.some((e: any) => e.name === value)
         if (!matchingMunicipality) {
           ctx.addIssue({
             code: z.ZodIssueCode.too_big,
@@ -209,8 +209,8 @@ export async function registerUser(
     
       }),
       school: z.string().superRefine((value, ctx) => {
-        const matchedSchool = schools.find((e) => e.name === value)
-        const matchedMunicipality = municipalities.find((e) => e.name === municipality)
+        const matchedSchool = schools.find((e: any) => e.name === value)
+        const matchedMunicipality = municipalities.find((e: any) => e.name === municipality)
         
         if (!matchedSchool) {
           ctx.addIssue({

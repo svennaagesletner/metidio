@@ -65,7 +65,7 @@ export const getDashboardData = async () => {
         const calculateUsersInMunicipality = (name: string, index: number) => {
           const usersInMunicipality = []
           if (!municipalities[index].schools) return
-          municipalities[index].schools.forEach(e => {
+          municipalities[index].schools.forEach((e: any) => {
             for (const user of e.users) {
               if (!user) return
               usersInMunicipality.push(user)
@@ -74,7 +74,7 @@ export const getDashboardData = async () => {
           return usersInMunicipality.length
         }
 
-        municipalities.forEach((e, index) => {
+        municipalities.forEach((e: any, index: number) => {
           counts[e.name.trim() as keyof typeof counts] = {
             users: calculateUsersInMunicipality(e.name, index),
             schools: municipalities[index].schools.length
