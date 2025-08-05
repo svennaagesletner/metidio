@@ -83,7 +83,7 @@ export default function UserForm<T>({userId, searchParams, dashboardData, userDa
         setSchool(school.school)
         setMunicipality(school.municipality)
       }
-    },[])
+    },[dashboardData, userData?.role, userId])
 
     //Control school list based on selected municipality: TODO: Refactor to custom hook
     useEffect(() => {
@@ -95,7 +95,7 @@ export default function UserForm<T>({userId, searchParams, dashboardData, userDa
       } else {
           setMunicipalityList(data?.municipalities)
       }
-    }, [school])
+    }, [data?.allSchools, data?.municipalities, municipalityList, school])
 
     useEffect(() => {
       const foundMunicipality = data?.municipalities.find((e: any) => e.name === municipality )
@@ -114,10 +114,16 @@ export default function UserForm<T>({userId, searchParams, dashboardData, userDa
       } else {
           setSchoolList(data?.allSchools)
       }
-    }, [municipality])
+    }, [data?.allSchools, data?.municipalities, formState.fieldValues, municipality])
 
     //Toast & Redirect to dashboard if user is successfully added
     useEffect(()=> {
+      const handleSessionUpdate = async () => {
+        if (session?.user.id === userId) {
+          await update({...formState.fieldValues})
+        }
+      }
+      
       if (formState?.message == "success") {
         toast.success(formState.successMessage)
         //update session if current user is updated
@@ -126,13 +132,7 @@ export default function UserForm<T>({userId, searchParams, dashboardData, userDa
       } else if (formState?.message == "errorMessage") {
         toast.error(formState.errorMessage)
       }
-    }, [formState])
-
-    const handleSessionUpdate = async () => {
-      if (session?.user.id === userId) {
-        await update({...formState.fieldValues})
-      }
-    }
+    }, [formState, session?.user.id, userId, update])
 
 
   if (userId && !userData) {

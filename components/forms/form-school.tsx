@@ -59,7 +59,7 @@ export default function SchoolForm({schoolId, searchParams, dashboardData}: {sch
         }
 
       }
-    }, [data])
+    }, [data, formState.fieldValues, schoolId])
   
   
   //Toast & Redirect to dashboard if user is successfully added

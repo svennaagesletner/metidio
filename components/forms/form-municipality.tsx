@@ -17,7 +17,7 @@ import { useQuery } from '@tanstack/react-query';
 import { getDashboardData } from '@/lib/actions/getDashboardData';
 import { RegisterButton } from '../buttons/registerButton';
 import { DeleteButton } from '../buttons/deleteButton';
-import { deleteMunicipality, registerMunicipality } from '@/lib/actions/municipalittyActions';
+import { deleteMunicipality, registerMunicipality } from '@/lib/actions/municipalityActions';
 import { redirect } from 'next/navigation';
 import { toast } from 'sonner';
 import EnableToggle from '../ui/enableToggle';

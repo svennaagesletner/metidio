@@ -38,7 +38,7 @@ export default function RegisterForm() {
     if (errorMessage?.message == "success") {
       router.push("/auth/login")
     }
-  }, [errorMessage])
+  }, [errorMessage, router])
 
   return (
     <div>

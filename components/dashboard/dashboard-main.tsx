@@ -49,25 +49,25 @@ export default function DashboardMain({dashboardData}: {dashboardData: dashboard
  
 
   useEffect(() => {
+    const setStates = async() => {
+      if (!session || !data) return
+      const {municipalities}: {municipalities: municipalityFetched[], counts: Counts, allSchools: School[] & {users: User[]}} = data
+      const currentMunicipality = municipalities.find((e) => e.name === session.user.municipality)
+
+      if(session.user.selectionFilter) {
+          setSchools(data.allSchools)
+      } else {
+         currentMunicipality && setSchools(currentMunicipality.schools)
+      }
+
+      setCounts(data.counts)
+      setMunicipalities(data.municipalities)
+    }
+    
     if(!session) return
     setSelectedMunicipality(session?.user?.municipality)
     setStates()
-  }, []) 
-
-  const setStates = async() => {
-    if (!session || !data) return
-    const {municipalities}: {municipalities: municipalityFetched[], counts: Counts, allSchools: School[] & {users: User[]}} = data
-    const currentMunicipality = municipalities.find((e) => e.name === session.user.municipality)
-
-    if(session.user.selectionFilter) {
-        setSchools(data.allSchools)
-    } else {
-       currentMunicipality && setSchools(currentMunicipality.schools)
-    }
-
-    setCounts(data.counts)
-    setMunicipalities(data.municipalities)
-  }
+  }, [session, data])
 
 const handleSelectFilterChange = async (e:React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.checked) {

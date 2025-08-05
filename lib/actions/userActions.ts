@@ -7,7 +7,7 @@ import { User } from "@prisma/client"
 import { AuthError } from 'next-auth';
 import { ZodError, boolean, z } from 'zod';
 import bcrypt from "bcryptjs"
-import { Prisma, Role } from '@prisma/client';
+import { Prisma, Role, PrismaClientKnownRequestError } from '@prisma/client';
 import { TranslateKeyToLanguage, TranslateLanguageToKey } from '../misc/languageMapping';
 
 
@@ -259,8 +259,8 @@ export async function registerUser(
 
         const hashedPassword = await bcrypt.hash(password, 12)
 
-        const currentSchool = schools.filter((e) => e.name === school)
-        const currentMunicipality = municipalities.filter((e) => e.name === municipality)
+        const currentSchool = schools.filter((e: any) => e.name === school)
+        const currentMunicipality = municipalities.filter((e: any) => e.name === municipality)
    
    
      
@@ -300,8 +300,8 @@ export async function registerUser(
           isActive,
         })
 
-        const currentSchool = schools.filter((e) => e.name === school)
-        const currentMunicipality = municipalities.filter((e) => e.name === municipality)
+        const currentSchool = schools.filter((e: any) => e.name === school)
+        const currentMunicipality = municipalities.filter((e: any) => e.name === municipality)
         
         console.log(id)
         //CHANGE TO ID
@@ -351,7 +351,7 @@ export async function registerUser(
       }
    
 
-    } catch (error) {  
+    } catch (error: any) {  
         //Error from auth
         if (error instanceof AuthError) {
           switch (error.type) {
@@ -403,7 +403,7 @@ export async function registerUser(
         }
         
         //Error from Primsa
-        if (error instanceof Prisma.PrismaClientKnownRequestError) { 
+        if (error instanceof PrismaClientKnownRequestError) { 
           if (error.code === 'P2002') {
           return {
             message: "errorMessage", errorMessage: "Bruker allerede registrert"

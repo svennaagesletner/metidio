@@ -95,7 +95,7 @@ function DashboardTable({data, buttonTitle, buttonLink, category}: Props) {
             )
         })
         setTableData(rowData)
-    }, [])
+    }, [data])
 
 
     const titles = data[0].map((entry:any, index:number) => {
